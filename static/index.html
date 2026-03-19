@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Smartphone Addiction Analyzer</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+    <body class="bg-gray-100 p-8 font-sans">
+        <div class="max-w-4xl mx-auto space-y-8">
+            <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                <h1 class="text-3xl font-bold text-blue-600 mb-4">
+                    Smartphone Usage & Addiction Analyzer
+                </h1>
+                <div
+                    class="flex justify-center space-x-8 text-gray-700"
+                    id="stats-container"
+                >
+                    Loading statistics...
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h2 class="text-2xl font-bold mb-4">Test Your Habits</h2>
+                <form
+                    id="predict-form"
+                    class="grid grid-cols-2 md:grid-cols-3 gap-4"
+                >
+                    <div>
+                        <label class="text-sm font-semibold">Age</label
+                        ><input
+                            type="number"
+                            id="age"
+                            class="border p-2 w-full rounded"
+                            required
+                        />
+                    </div>
+                    <div>
+                        <label class="text-sm font-semibold">Gender</label>
+                        <select
+                            id="gender"
+                            class="border p-2 w-full rounded"
+                            required
+                        >
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-sm font-semibold"
+                            >Stress Level</label
+                        >
+                        <select
+                            id="stress"
+                            class="border p-2 w-full rounded"
+                            required
+                        >
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="text-sm font-semibold"
+                            >Daily Screen Time (Hrs)</label
+                        ><input
+                            type="number"
+                            step="0.1"
+                            id="screen"
+                            class="border p-2 w-full rounded"
+                            required
+                        />
+                    </div>
+                    <div>
+                        <label class="text-sm font-semibold"
+                            >Social Media (Hrs)</label
+                        ><input
+                            type="number"
+                            step="0.1"
+                            id="social"
+                            class="border p-2 w-full rounded"
+                            required
+                        />
+                    </div>
+                    <div>
+                        <label class="text-sm font-semibold">Gaming (Hrs)</label
+                        ><input
+                            type="number"
+                            step="0.1"
+                            id="gaming"
+                            class="border p-2 w-full rounded"
+                            required
+                        />
+                    </div>
+                    <div>
+                        <label class="text-sm font-semibold"
+                            >Work/Study (Hrs)</label
+                        ><input
+                            type="number"
+                            step="0.1"
+                            id="work"
+                            class="border p-2 w-full rounded"
+                            required
+                        />
+                    </div>
+                    <div>
+                        <label class="text-sm font-semibold">Sleep (Hrs)</label
+                        ><input
+                            type="number"
+                            step="0.1"
+                            id="sleep"
+                            class="border p-2 w-full rounded"
+                            required
+                        />
+                    </div>
+                    <div>
+                        <label class="text-sm font-semibold"
+                            >Weekend Screen Time</label
+                        ><input
+                            type="number"
+                            step="0.1"
+                            id="weekend"
+                            class="border p-2 w-full rounded"
+                            required
+                        />
+                    </div>
+
+                    <div>
+                        <label class="text-sm font-semibold"
+                            >Notifications/Day</label
+                        ><input
+                            type="number"
+                            id="notifications"
+                            class="border p-2 w-full rounded"
+                            required
+                        />
+                    </div>
+                    <div>
+                        <label class="text-sm font-semibold"
+                            >App Opens/Day</label
+                        ><input
+                            type="number"
+                            id="app_opens"
+                            class="border p-2 w-full rounded"
+                            required
+                        />
+                    </div>
+                    <div>
+                        <label class="text-sm font-semibold"
+                            >Impacts Academic/Work?</label
+                        >
+                        <select
+                            id="academic"
+                            class="border p-2 w-full rounded"
+                            required
+                        >
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="col-span-full bg-blue-600 text-white p-3 rounded font-bold hover:bg-blue-700 transition"
+                    >
+                        Analyze My Profile
+                    </button>
+                </form>
+
+                <div
+                    id="result-box"
+                    class="mt-6 hidden p-4 rounded-lg text-center font-bold text-xl"
+                ></div>
+            </div>
+        </div>
+
+        <script>
+            window.onload = async () => {
+                try {
+                    const res = await fetch("/stats");
+                    const data = await res.json();
+                    document.getElementById("stats-container").innerHTML = `
+                    <div class="bg-blue-50 p-4 rounded-lg">Avg Screen Time: <br><span class="text-2xl font-bold">${data.overall.avg_screen_time} hrs</span></div>
+                    <div class="bg-blue-50 p-4 rounded-lg">Avg Social Media: <br><span class="text-2xl font-bold">${data.overall.avg_social_media} hrs</span></div>
+                    <div class="bg-red-50 p-4 rounded-lg text-red-600">Addicted Screen Time: <br><span class="text-2xl font-bold">${data.addicted_users.avg_screen_time} hrs</span></div>
+                `;
+                } catch (err) {
+                    console.error(err);
+                }
+            };
+
+            document
+                .getElementById("predict-form")
+                .addEventListener("submit", async (e) => {
+                    e.preventDefault();
+
+                    const payload = {
+                        age: parseInt(document.getElementById("age").value),
+                        gender: document.getElementById("gender").value,
+                        daily_screen_time_hours: parseFloat(
+                            document.getElementById("screen").value,
+                        ),
+                        social_media_hours: parseFloat(
+                            document.getElementById("social").value,
+                        ),
+                        gaming_hours: parseFloat(
+                            document.getElementById("gaming").value,
+                        ),
+                        work_study_hours: parseFloat(
+                            document.getElementById("work").value,
+                        ),
+                        sleep_hours: parseFloat(
+                            document.getElementById("sleep").value,
+                        ),
+                        notifications_per_day: parseInt(
+                            document.getElementById("notifications").value,
+                        ),
+                        app_opens_per_day: parseInt(
+                            document.getElementById("app_opens").value,
+                        ),
+                        weekend_screen_time: parseFloat(
+                            document.getElementById("weekend").value,
+                        ),
+                        stress_level: document.getElementById("stress").value,
+                        academic_work_impact:
+                            document.getElementById("academic").value,
+                    };
+
+                    const response = await fetch("/predict", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload),
+                    });
+
+                    const result = await response.json();
+                    const resultBox = document.getElementById("result-box");
+                    resultBox.classList.remove(
+                        "hidden",
+                        "bg-red-100",
+                        "text-red-700",
+                        "bg-green-100",
+                        "text-green-700",
+                    );
+
+                    if (result.is_addicted) {
+                        resultBox.classList.add("bg-red-100", "text-red-700");
+                        resultBox.innerHTML = `⚠️ ${result.message} (${result.addiction_probability}% Probability)`;
+                    } else {
+                        resultBox.classList.add(
+                            "bg-green-100",
+                            "text-green-700",
+                        );
+                        resultBox.innerHTML = `✅ ${result.message} (${result.addiction_probability}% Probability)`;
+                    }
+                });
+        </script>
+    </body>
+</html>
